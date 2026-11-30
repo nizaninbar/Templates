@@ -1,0 +1,142 @@
+/* ---------- Variables ---------- */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --border: #dde1e6;
+  --primary: #3b6cf6;
+  --primary-hover: #2f58cc;
+  --danger: #d64545;
+  --radius: 12px;
+  --gap: 16px;
+}
+
+/* ---------- Base (mobile first) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- Layout ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 14px var(--gap);
+  background: var(--primary);
+  color: #fff;
+}
+.app-header h1 { font-size: 1.25rem; }
+
+.app-main {
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+.card > h2 { font-size: 1.1rem; margin-bottom: 12px; }
+
+/* ---------- Items list ---------- */
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.item-body { min-width: 0; }               /* allows text truncation */
+.item-title { font-size: 1rem; }
+.item-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.empty-state { color: var(--muted); text-align: center; padding: 12px 0; }
+
+/* ---------- Form ---------- */
+.item-form { display: grid; gap: 14px; }
+
+.field { display: grid; gap: 6px; }
+.field label { font-size: 0.9rem; font-weight: 600; }
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  font: inherit;               /* 16px+ prevents iOS zoom on focus */
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+input:focus, textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+textarea { resize: vertical; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 44px;            /* comfortable touch target */
+}
+.btn-primary {
+  width: 100%;
+  padding: 0 16px;
+  color: #fff;
+  background: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-icon {
+  flex: none;
+  width: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: transparent;
+}
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: #fdecec; }
+
+/* ---------- Tablet / desktop: two columns ---------- */
+@media (min-width: 768px) {
+  .app-main {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    padding: 24px;
+    gap: 24px;
+  }
+  .btn-primary { width: auto; justify-self: start; }
+}
